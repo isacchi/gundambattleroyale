@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gundam Battle Royale</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1015;--panel:#111c25;--line:#304653;--mint:#9af5d9;--muted:#b8c9d3;--warm:#ffc491}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f2f8fb;font:1rem/1.55 system-ui,sans-serif}main,nav,footer{width:min(1190px,calc(100% - 32px));margin:auto}header{border-bottom:1px solid var(--line)}nav,.row{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}nav{justify-content:space-between;padding:1rem 0}nav strong,.tag,legend{font-family:ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mint)}a{color:var(--mint)}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffcf99;outline-offset:4px}.skip{position:absolute;left:1rem;top:-5rem}.skip:focus{top:0;background:#101d26;z-index:9;padding:1rem}.hero{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:1rem;min-height:360px;margin:1.5rem 0 2.4rem;padding:clamp(1rem,5vw,4rem);background:radial-gradient(ellipse at 80% 50%,#203d4c,transparent 67%),repeating-linear-gradient(0deg,transparent 0 39px,#172630 40px),#101820;border:1px solid var(--line);position:relative;overflow:hidden}.hero h1{font-size:clamp(2.75rem,8vw,6.8rem);line-height:.89;letter-spacing:-.075em;margin:.4em 0 .24em;text-transform:uppercase;font-weight:900}.hero h1 span{color:var(--mint);display:block}.hero p{color:var(--muted);max-width:42ch}.hero figure{margin:0;text-align:center}.hero img{max-width:100%;height:285px;object-fit:contain;filter:drop-shadow(0 10px 24px #070f16)}figcaption{font-size:.8rem}h2{font-size:clamp(1.4rem,4vw,2rem);margin:.3rem 0 .7rem}h3{margin:.1rem 0}.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);align-items:start;gap:1.1rem}.panel,fieldset,.results{background:var(--panel);border:1px solid var(--line);padding:1rem;margin:0 0 1rem;min-width:0}.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:.8rem;margin-top:1rem}.slot{margin:0;background:#0c161f}.slot legend{padding:0 .5em}.slot p,.muted,small{color:var(--muted)}label{display:block;font-size:.9rem;font-weight:650;margin:.65rem 0 .25rem}select,input[type=number]{width:100%;padding:.65rem;font:inherit;color:inherit;background:#0a131c;border:1px solid #54717f;border-radius:4px;min-height:44px}button{font:inherit;font-weight:700;border:1px solid #54717f;border-radius:4px;background:#172933;color:#effbff;padding:.56rem .8rem;min-height:44px;cursor:pointer}button:disabled{opacity:.55;cursor:default}button.primary{width:100%;background:var(--mint);color:#091916;border-color:var(--mint);margin-top:1rem}.row button:last-child{margin-left:auto}.tag{font-size:.82rem}.winner{font-size:clamp(1.8rem,5vw,3rem);color:var(--mint);line-height:1.1}.table{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:.55rem;border-bottom:1px solid var(--line)}meter{width:100%;height:1.3rem;accent-color:var(--mint)}td:nth-child(3){min-width:105px}li{margin-bottom:.35rem}summary{cursor:pointer;padding:.45rem 0;font-weight:700}footer{border-top:1px solid var(--line);padding:1.25rem 0;margin-top:2rem;color:var(--muted)}.error{color:var(--warm)}[hidden]{display:none!important}@media(max-width:720px){.layout,.hero{grid-template-columns:1fr}.hero img{height:190px}.hero{gap:0}.hero figure{text-align:left}.hero h1{font-size:clamp(2.6rem,12vw,5rem)}}
+body{background:radial-gradient(ellipse at 50% 0%,#152630 0%,var(--bg) 46rem);min-height:100vh}
+.hero,.panel,.results{border-radius:24px;box-shadow:0 15px 35px #0003}
+.panel,.results{padding:clamp(1rem,2.5vw,1.65rem);background:linear-gradient(145deg,#15232d,var(--panel) 70%)}
+.slot{border-radius:18px;padding:.9rem 1rem 1rem;background:#0b1620}
+.slot legend{font-size:.78rem}.slot figure{border-radius:12px;overflow:hidden;text-align:center;background:#172630;padding-bottom:.35rem}
+.fighter-identity{display:flex;align-items:center;gap:.85rem;margin:.15rem 0 .8rem;min-height:76px}
+.fighter-identity strong,.fighter-identity small{display:block;line-height:1.3}
+.fighter-identity strong{font-size:1.08rem}.fighter-identity small{font-size:.86rem;margin-top:.25rem}
+.portrait{width:76px;height:76px;flex:0 0 76px;overflow:hidden;position:relative;display:grid;place-items:center;border:1px solid #4e6f7f;border-radius:16px;background:radial-gradient(ellipse at top,#375265,#182b38);color:var(--mint);text-decoration:none;font-weight:800;font-size:1.5rem}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 26%;background:#203845}
+select,input[type=number],button{border-radius:12px}
+.roster-heading{display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap}
+.roster-heading h2{margin:0}.roster-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem}
+#random{background:#244b46;color:#e4fff4;border-color:#6bb9a5}
+button:not(:disabled):hover{filter:brightness(1.17)}
+#random-status:empty{display:none}#random-status{margin:.75rem 0;color:var(--mint);font-size:.9rem}
+.recap{margin:1.4rem 0;padding:1.1rem 1.25rem;border:1px solid var(--line);border-radius:18px;background:#0b1620}.recap ol{padding-inline-start:1.45rem}.recap li{padding:.45rem .15rem}.recap li strong{color:var(--mint)}.recap li p{margin:.2rem 0 .15rem}dialog{width:min(720px,calc(100% - 2rem));max-height:85vh;border:1px solid var(--line);border-radius:20px;background:var(--panel);color:inherit;padding:1rem 1.3rem}dialog::backdrop{background:#05090dd9}.wiki-search{width:100%;margin:.35rem 0;background:transparent;color:var(--mint);font-size:.85rem}.catalog-results{list-style:none;margin:.5rem 0;padding:0;max-height:44vh;overflow:auto}.catalog-results button{width:100%;text-align:left}.catalog-results li{margin:.2rem 0}input[type=search]{width:100%;min-height:44px;border:1px solid #54717f;border-radius:10px;padding:.6rem;font:inherit;background:#0a131c;color:inherit}progress{width:100%;accent-color:var(--mint);height:1rem}.story-sentence{animation:story-in .25s ease both}.recap li strong{display:block}.recap li span{display:inline}@keyframes story-in{from{opacity:0}to{opacity:1}}@media(prefers-reduced-motion:reduce){.story-sentence{animation:none}}#story{max-width:72ch}#story p{margin:.85rem 0;line-height:1.75}</style>
+<header><nav aria-label="Main"><strong>Gundam Battle Royale</strong><div class="row"><a href="#setup">Simulator</a><a href="#method">Method &amp; sources</a></div></nav></header><a class="skip" href="#setup">Skip to simulator</a>
+<main><section class="hero" aria-labelledby="title"><div><div class="tag">Cross-timeline matchup simulator</div><h1 id="title">Gundam <span>Battle Royale</span></h1><p>From the RX-78-2 to Gundam ZERO. Build a roster, set the rules, and see who comes out on top.</p></div><figure><img hidden alt="RX-78-2 Gundam mobile suit" referrerpolicy="no-referrer"><figcaption><a href="https://gundam.fandom.com/wiki/RX-78-2_Gundam">RX-78-2 Gundam · Gundam Wiki</a></figcaption></figure></section>
+<noscript><p>The simulator requires JavaScript.</p></noscript>
+<form id="setup"><div class="layout"><section class="panel" aria-labelledby="roster-title"><div class="roster-heading"><h2 id="roster-title">Battle roster</h2><div class="roster-actions"><button type="button" id="random" aria-describedby="random-help">Random battle</button><button type="button" id="add">Add fighter</button></div></div><p id="random-help" class="muted">Draw a new pilot and mobile suit for every fighter slot and start the battle.</p><p id="random-status" role="status"></p><label for="preset">Load a matchup</label><select id="preset"><option value="classic">0079 · Amuro vs Char</option><option value="bernie">War in the Pocket · Bernie vs Christina</option><option value="rivals">Cross-timeline rivals</option><option value="zero">XARX-ZERO preview</option><option value="custom">Custom setup</option></select><div class="slots" id="slots"></div></section>
+<section class="panel" aria-labelledby="rules"><h2 id="rules">Battle conditions</h2>
+<label for="mode">Ability rules</label><select id="mode"><option value="full">Pilot and unit abilities</option><option value="machine">Standard equipment only</option><option value="pilot">Piloting skill only · equal units</option></select>
+<label for="arena">Arena</label><select id="arena"><option value="urban">Industrial colony</option><option value="space">Open space</option><option value="plain">Open terrain</option><option value="moon">Lunar surface</option></select>
+<label for="range">Starting distance</label><select id="range"><option value="close">Close</option><option value="mid" selected>Medium</option><option value="far">Long</option></select>
+<label><input type="checkbox" id="prep"> Preparation time for every pilot</label><label><input type="checkbox" id="swaps"> Allow non-canon unit swaps</label>
+<button class="primary" type="submit">Run simulation</button><p class="error" role="alert" id="error"></p></section></div></form>
+<section class="results" id="result" aria-labelledby="result-title" hidden><h2 id="result-title" tabindex="-1">Battle replay</h2><progress id="simulation-progress" max="100" value="0" aria-label="Simulation progress"></progress><p id="simulation-status"></p><button type="button" id="skip-story">Show full story</button><section class="recap" aria-labelledby="recap-title"><h3 id="recap-title">How the battle unfolded</h3><p class="muted">A fictional retelling of one sampled trial.</p><div id="story"></div></section><div id="outcome" role="region" aria-label="Final verdict and standings"></div></section>
+<section class="panel" id="method"><h2>Method &amp; sources</h2><details><summary>How the simulator picks a winner</summary><p>The model assigns fictional 0–100 ratings for reflexes, tactics, improvisation, firepower, mobility and armor. The selected range changes the mix of close and ranged firepower. Arena, preparation, familiarity and enabled abilities contribute separate score adjustments. In the piloting-only mode, all fighters use identical units and the model scores pilot traits, terrain and preparation.</p><p>The simulator runs 4,000 seeded trials. Each trial adds a mix of five uniform random rolls to every fighter’s rating, then sorts the resulting scores. Win share is the fraction of trials in which a fighter finishes first. The sample elimination order comes from a trial won by the overall favorite. All fighters start independently, with standard resources and no outside support. Results are fan estimates. The model abstracts combat into relative effectiveness and uncertainty.</p><p>Wiki catalog entries and the XARX-ZERO pairing start with editable provisional ratings. Temperament adjusts fit with the opening range and preparation. Documented rivalries, mentorships, and personal bonds can add familiarity or hesitation. The recap uses these effects to interpret one trial.</p></details><details><summary>Reference material and artwork</summary><ul><li><a href="https://en.gundam-official.com/series?view=list">GUNDAM Official series catalog</a></li><li><a href="https://en.gundam-official.com/titles/rg-project/xarx-zero/">RG XARX-ZERO official character and mecha profiles</a></li><li><a href="https://en.gundam-official.com/gquuuuuux/mecha/">GQuuuuuuX official mecha profiles</a></li><li><a href="https://en.gundam-official.com/hathaway/">Gundam Hathaway official site</a></li><li><a href="https://gget.ggame.jp/en/titles/detail.php?t=g6nz8fyc">Bandai Namco · Turn A’s Moonlight Butterfly</a></li><li><a href="https://en.gundam-official.com/news/i/news/goods/01_6703">GUNDAM Official · Norris’s Gouf Custom equipment</a></li><li><a href="https://www.mahq.net/">MAHQ · Mobile suit profiles and specifications</a></li></ul><p>Gundam imagery and names belong to their respective rights holders. Pilot and mobile suit artwork is sourced from the Gundam Wiki. Each image links to its Wiki article.</p></details></section></main>
+<dialog id="catalog-dialog" aria-labelledby="catalog-title"><form method="dialog" class="row"><h2 id="catalog-title">Gundam Wiki catalog</h2><button>Close</button></form><label for="catalog-query">Search article names</label><input id="catalog-query" type="search" autofocus><p class="muted">The Wiki indexes characters and mobile weapons broadly. Unrated entries receive editable estimates.</p><p id="catalog-status" role="status"></p><ul class="catalog-results" id="catalog-results"></ul><div class="row"><button type="button" id="catalog-prev">Previous results</button><button type="button" id="catalog-next">Next results</button></div></dialog><footer>Unofficial fan simulator · Gundam Battle Royale</footer>
+<script>
+'use strict';
+const official = 'https://en.gundam-official.com';
+const series = official + '/series?view=list';
+const zero = official + '/titles/rg-project/xarx-zero/';
+const turn = 'https://gget.ggame.jp/en/titles/detail.php?t=g6nz8fyc';
+const gouf = official + '/news/i/news/goods/01_6703';
+const mahq = id => 'https://www.mahq.net/' + id + '/';
+// Unit index: name, melee, ranged, mobility, protection, terrain, system, bonus, prerequisite, source.
+const units = [
+ ['RX-78-2 Gundam',76,78,74,81,'both','',0,'','https://www.mahq.net/rx-78-2/'],
+ ['Char’s Zaku II',72,65,80,68,'both','',0,'',mahq('ms-06s')],
+ ['ν Gundam',86,94,89,87,'both','Fin Funnels',10,'Newtype',mahq('rx-93')],
+ ['Sazabi',88,92,86,90,'both','Psycommu funnels',10,'Newtype',mahq('msn-04')],
+ ['Zaku II Kai',70,67,69,70,'both','',0,'',mahq('ms-06fz')],
+ ['Gundam NT-1 Alex',77,77,84,83,'both','',0,'',mahq('rx-78nt-1')],
+ ['Gundam Ez8',76,74,71,78,'ground'],
+ ['Gouf Custom',88,74,72,79,'ground','',0,'',gouf],
+ ['High Mobility Zaku II',72,79,86,74,'space'],
+ ['Zeta Gundam',84,85,89,79,'both','Biosensor resonance',10,'Newtype'],
+ ['Qubeley',71,89,87,76,'space','Psycommu funnels',11,'Newtype'],
+ ['ZZ Gundam',85,97,77,88,'both','Biosensor resonance',9,'Newtype'],
+ ['Gundam F91',84,87,95,77,'both','MEPE',8],
+ ['Victory 2 Gundam',90,90,97,82,'both','Wings of Light',9],
+ ['God Gundam',99,63,89,83,'both','Hyper Mode',12,'Martial'],
+ ['Master Gundam',99,65,88,84,'both','Hyper Mode',12,'Martial'],
+ ['Wing Gundam Zero',85,99,90,83,'both','ZERO System',10,'Native'],
+ ['Gundam Epyon',99,47,94,84,'both','Epyon System',10,'Native'],
+ ['Gundam Double X',83,82,83,87,'both','Twin Satellite Cannon',16,'Moon'],
+ ['Turn A Gundam',85,84,88,95,'both','Moonlight Butterfly',24,'',turn],
+ ['Turn X',91,90,91,92,'both','Moonlight Butterfly',22,'',turn],
+ ['Aile Strike Gundam',79,80,83,81,'both'],
+ ['Mighty Strike Freedom Gundam',91,97,94,91,'both','Proud Defender',14,'Native'],
+ ['Infinite Justice Gundam Type II',97,86,94,89,'both'],
+ ['Destiny Gundam Spec II',93,94,93,88,'both'],
+ ['Providence Gundam',80,95,84,88,'space','DRAGOON System',11,'Spatial'],
+ ['Gundam Exia',93,66,87,80,'both','Trans-Am',11,'Native'],
+ ['00 Qan[T]',96,96,97,90,'both','Trans-Am',13,'Native'],
+ ['Gundam AGE-1 Normal',78,76,78,77,'both'],
+ ['Unicorn Gundam',88,90,93,91,'both','NT-D / psycho-frame resonance',16,'Newtype'],
+ ['Sinanju',91,90,95,86,'both'],
+ ['G-Self Perfect Pack',91,95,94,91,'both','Photon Torpedoes',13],
+ ['Gundam Barbatos Lupus Rex',98,68,90,89,'both','Alaya-Vijnana',12,'Native'],
+ ['Ξ Gundam',88,94,94,89,'both','Funnel missiles',7,'',official+'/hathaway/'],
+ ['Penelope',85,93,91,92,'both','Funnel missiles',7,'',official+'/hathaway/'],
+ ['Gundam Aerial',83,91,87,84,'both','GUND-BIT control',12,'Native',official+'/witch-from-mercury/'],
+ ['Gundam Calibarn',85,92,93,78,'both','High Permet output',11,'Permet',official+'/witch-from-mercury/'],
+ ['Darilbalde',90,78,86,82,'both','AI-assisted remote weapons',7],
+ ['Chuchu’s Demi Trainer',65,77,67,69,'both'],
+ ['GQuuuuuuX',84,78,88,80,'both','Omega Psycommu',10,'Newtype',official+'/gquuuuuux/mecha/'],
+ ['GFreD',82,85,89,80,'both','Omega Psycommu',10,'Newtype',official+'/gquuuuuux/mecha/'],
+ ['Gundam ZERO (XARX-0)',78,78,78,78,'both','',0,'',zero],
+];
+// Pilot index: name, title, native units (first is default), reflexes, tactics, improvisation, ability, bonus.
+const pilots = [
+ ['Amuro Ray','Mobile Suit Gundam / Char’s Counterattack',[0,2],96,95,87,'Newtype awareness',8],
+ ['Char Aznable','Mobile Suit Gundam / Char’s Counterattack',[1,3],95,92,91,'Newtype awareness',8],
+ ['Bernard “Bernie” Wiseman','War in the Pocket',[4],62,76,96,'',0],
+ ['Christina Mackenzie','War in the Pocket',[5],79,75,68,'',0],
+ ['Shiro Amada','The 08th MS Team',[6],82,84,91,'',0],
+ ['Norris Packard','The 08th MS Team',[7],88,87,85,'',0],
+ ['Johnny Ridden','Mobile Suit Variations',[8],88,85,80,'',0],
+ ['Kamille Bidan','Zeta Gundam',[9],91,82,78,'Newtype resonance',10],
+ ['Haman Karn','Zeta Gundam / Gundam ZZ',[10],91,91,84,'Newtype awareness',9],
+ ['Judau Ashta','Gundam ZZ',[11],89,80,87,'Newtype resonance',10],
+ ['Seabook Arno','Gundam F91',[12],84,78,77,'Newtype awareness',7],
+ ['Uso Ewin','Victory Gundam',[13],88,84,94,'Newtype awareness',8],
+ ['Domon Kasshu','Mobile Fighter G Gundam',[14],97,79,81,'Martial arts',9],
+ ['Master Asia','Mobile Fighter G Gundam',[15],98,90,85,'Martial arts',10],
+ ['Heero Yuy','Gundam Wing',[16],88,88,84,'',0],
+ ['Zechs Merquise','Gundam Wing',[17],93,89,82,'',0],
+ ['Garrod Ran','After War Gundam X',[18],80,79,93,'',0],
+ ['Loran Cehack','Turn A Gundam',[19],83,80,89,'',0],
+ ['Gym Ghingham','Turn A Gundam',[20],90,83,79,'',0],
+ ['Kira Yamato','Gundam SEED / SEED FREEDOM',[21,22],94,85,87,'SEED factor',9],
+ ['Athrun Zala','Gundam SEED FREEDOM',[23],94,94,90,'SEED factor',9],
+ ['Shinn Asuka','Gundam SEED FREEDOM',[24],94,80,86,'SEED factor',9],
+ ['Rau Le Creuset','Gundam SEED',[25],91,92,82,'Spatial awareness',7],
+ ['Setsuna F. Seiei','Gundam 00',[26,27],93,87,82,'Innovator awareness',9],
+ ['Flit Asuno','Gundam AGE',[28],84,88,82,'X-Rounder awareness',8],
+ ['Banagher Links','Gundam Unicorn',[29],83,79,81,'Newtype resonance',9],
+ ['Full Frontal','Gundam Unicorn',[30],94,91,84,'Newtype awareness',8],
+ ['Bellri Zenam','Reconguista in G',[31],87,82,88,'',0],
+ ['Mikazuki Augus','Iron-Blooded Orphans',[32],94,79,85,'',0],
+ ['Hathaway Noa','Gundam Hathaway',[33],87,89,83,'',0],
+ ['Lane Aim','Gundam Hathaway',[34],82,75,70,'',0],
+ ['Suletta Mercury','The Witch from Mercury',[35,36],90,82,79,'Permet tolerance',6],
+ ['Guel Jeturk','The Witch from Mercury',[37],87,82,84,'',0],
+ ['Chuatury “Chuchu” Panlunch','The Witch from Mercury',[38],76,76,80,'',0],
+ ['Amate “Machu” Yuzuriha','GQuuuuuuX',[39],80,75,81,'Newtype sensitivity',7],
+ ['Nyaan','GQuuuuuuX',[40,39],81,78,85,'Newtype sensitivity',7],
+ ['Ray Azumi','RG XARX-ZERO',[41],75,75,75,'',0],
+];
+const lastPilot = pilots.length - 1;
+const lastUnit = units.length - 1;
+units.push(['Arche Gundam',92,88,88,84,'both','GN Fangs',6,'','https://gundam.fandom.com/wiki/GNW-20000_Arche_Gundam'],
+ ['Strike Noir Gundam',85,85,83,77,'both','',0,'','https://gundam.fandom.com/wiki/GAT-X105E%2BAQM/E-X09S_Strike_Noir_Gundam']);
+pilots.push(['Ali al-Saachez','Gundam 00',[lastUnit+1],92,86,88,'',0],
+ ['Sven Cal Bayang','Gundam SEED C.E. 73: Stargazer',[lastUnit+2],84,84,79,'',0]);
+const localPilotCount = pilots.length;
+const localUnitCount = units.length;
+const provisionalPilot = id=>id===lastPilot || id>=localPilotCount;
+const provisionalUnit = id=>id===lastUnit || id>=localUnitCount;
+const trials = 4000;
+const $ = id => document.getElementById(id);
+const option = (label,value) => new Option(label,value);
+const presets = {
+ classic: {pairs:[[0,0],[1,1]],arena:'urban',range:'mid'},
+ bernie: {pairs:[[2,4],[3,5]],arena:'urban',range:'close',prep:true},
+ rivals: {pairs:[[1,3],[13,15],[20,23],[25,29],[17,19]],arena:'moon',range:'mid'},
+ zero: {pairs:[[lastPilot,lastUnit],[34,39],[0,0]],arena:'moon',range:'mid'}
+};
+let cards = [];
+let nextId = 0;
+let activeRun = 0;
+let revealAll = false;
+function conditions() {
+ return {mode:$('mode').value,arena:$('arena').value,range:$('range').value,prep:$('prep').checked,swaps:$('swaps').checked};
+}
+function invalidate() {
+ activeRun++;
+ $('preset').value = 'custom';
+ $('error').textContent = '';
+ $('result').hidden = true;
+}
+function refreshUnits(card, preferred) {
+ const p = pilots[+card.pilot.value];
+ const choices = $('swaps').checked ? units.map((_,i)=>i) : [...p[2]];
+ if (!choices.length) choices.push(0);
+ card.unit.replaceChildren(...choices.map(i=>option(units[i][0],i)));
+ card.unit.value = choices.includes(preferred) ? preferred : choices[0];
+ showCard(card);
+}
+function showCard(card) {
+ const pilotId = +card.pilot.value;
+ const p = pilots[pilotId];
+ const u = units[+card.unit.value];
+ const equal = $('mode').value === 'pilot';
+ const pilotPage = pilotPages[pilotId];
+ const unitPage = unitPages[+card.unit.value];
+ card.portraitFallback.textContent = p[0].split(' ').slice(0,2).map(word=>word[0]).join('');
+ showWikiArtwork(card.portrait,pilotPage,'Portrait of '+p[0]);
+ card.portraitLink.href = wikiPage(pilotPage);
+ card.portraitLink.setAttribute('aria-label','View portrait source for '+p[0]);
+ card.fighterName.textContent = p[0];
+ card.fighterUnit.textContent = equal ? 'Standardized unit' : u[0];
+ card.unit.disabled = equal;
+ card.pilotRating.hidden = !provisionalPilot(pilotId);
+ card.unitRating.hidden = equal || !provisionalUnit(+card.unit.value);
+ card.pilotRating.querySelector('input').disabled = card.pilotRating.hidden;
+ card.unitRating.querySelector('input').disabled = card.unitRating.hidden;
+ card.note.textContent = p[1] + (equal ? ' · Standardized unit' : p[2].includes(+card.unit.value) ? ' · Canon pairing' : ' · Hypothetical pairing');
+ card.source.href = +card.pilot.value === lastPilot ? zero : u[9] || series;
+ card.source.textContent = u[9] ? 'Open unit reference' : 'Open series catalog';
+ card.art.hidden = equal;
+ if (!equal) {
+   showWikiArtwork(card.image,unitPage,u[0]+' reference image');
+   card.credit.href = wikiPage(unitPage);
+   card.credit.textContent = u[0]+' · Gundam Wiki';
+ }
+}
+const wiki = 'https://gundam.fandom.com';
+const wikiPage = title => wiki+'/wiki/'+encodeURIComponent(title.replaceAll(' ','_'));
+async function wikiQuery(params) {
+ const query = new URLSearchParams({format:'json',formatversion:'2',origin:'*',...params});
+ const response = await fetch(wiki+'/api.php?'+query,{credentials:'omit',signal:AbortSignal.timeout(12000)});
+ if (!response.ok) throw new Error('Gundam Wiki unavailable');
+ const data = await response.json();
+ if (data.error) throw new Error('Gundam Wiki request failed');
+ return data;
+}
+async function categoryCatalog(root,query=wikiQuery) {
+ const categories = [root];
+ const seen = new Set(categories);
+ const pages = new Set();
+ for (const category of categories) {
+   let continuation = {};
+   do {
+     const data = await query({action:'query',list:'categorymembers',cmtitle:'Category:'+category,cmlimit:'max',cmnamespace:'0|14',...continuation});
+     for (const item of data.query.categorymembers) {
+       if (item.ns===0) pages.add(item.title);
+       if (item.ns!==14) continue;
+       const name = item.title.slice('Category:'.length);
+       const relevant = root==='Characters' ? /characters|pilots/i.test(name) : /mobile weapons|mobile suits/i.test(name);
+       if (relevant && !seen.has(name)) {
+         seen.add(name);
+         categories.push(name);
+       }
+     }
+     continuation = data.continue;
+   } while (continuation);
+ }
+ return [...pages].sort((a,b)=>a.localeCompare(b));
+}
+const catalogCache = new Map();
+function loadCatalog(kind) {
+ if (!catalogCache.has(kind)) {
+   catalogCache.set(kind,categoryCatalog(kind==='pilot'?'Characters':'Mobile Weapons').catch(error=>{
+     catalogCache.delete(kind);
+     throw error;
+   }));
+ }
+ return catalogCache.get(kind);
+}
+const profileCache = new Map();
+function wikiProfile(title) {
+ if (!profileCache.has(title)) profileCache.set(title,(async()=>{
+   try {
+     const data = await wikiQuery({action:'parse',prop:'text',page:title,redirects:'1'});
+     const doc = new DOMParser().parseFromString(data.parse?.text||'','text/html');
+     const traits = [];
+     const connections = new Set();
+     for (const heading of doc.querySelectorAll('h2,h3')) {
+       if (!/^personality\b/i.test(heading.querySelector('.mw-headline')?.textContent||heading.textContent.trim())) continue;
+       let paragraph = (heading.parentElement.classList.contains('mw-heading')?heading.parentElement:heading).nextElementSibling;
+       while (paragraph && !paragraph.matches('h2,h3,.mw-heading')) {
+         if (paragraph.matches('p')) traits.push(paragraph.textContent);
+         paragraph = paragraph.nextElementSibling;
+       }
+     }
+     for (const row of doc.querySelectorAll('.portable-infobox .pi-item')) {
+       if (!/^(relatives|family|relationships|known pilots)$/i.test(row.querySelector('.pi-data-label')?.textContent.trim()||'')) continue;
+       for (const link of row.querySelectorAll('.pi-data-value a[title]')) connections.add(link.title);
+     }
+     const text = traits.join(' ');
+     return {style:classifyPersonality(text),stance:/pacifis[mt]|abhors violence/i.test(text)?'peace':null,connections};
+   } catch { return {style:null,connections:new Set()}; }
+ })());
+ return profileCache.get(title);
+}
+function classifyPersonality(text) {
+ if (/\b(compassionate|pacifist|empathetic|merciful|kind-hearted)\b/i.test(text)) return 'restrained';
+ if (/\b(reckless|impulsive|hot-headed|aggressive|rash)\b/i.test(text)) return 'aggressive';
+ if (/\b(calm|patient|cautious|methodical|calculating|disciplined|composed)\b/i.test(text)) return 'patient';
+ return null;
+}
+let catalogSelection;
+const nameKey = name=>name.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g,'').replace('sachez','saachez');
+async function openCatalog(card,kind) {
+ const selection = {card,kind,pages:[...(kind==='pilot'?pilotPages:unitPages)],page:0,state:'loading'};
+ catalogSelection = selection;
+ $('catalog-title').textContent = kind==='pilot'?'Search Gundam Wiki pilots and characters':'Search Gundam Wiki mobile weapons';
+ $('catalog-query').value = '';
+ $('catalog-dialog').showModal();
+ renderCatalog();
+ try {
+   const catalog = await loadCatalog(kind);
+   selection.pages = [...new Set([...selection.pages,...catalog])].sort((a,b)=>a.localeCompare(b));
+   selection.state = 'ready';
+ } catch { selection.state = 'offline'; }
+ if(catalogSelection===selection) renderCatalog();
+}
+function renderCatalog() {
+ const selection = catalogSelection;
+ if(!selection) return;
+ const query = nameKey($('catalog-query').value);
+ const matches = selection.pages.filter(title=>nameKey(title).includes(query));
+ const limit = 80;
+ selection.page = Math.min(selection.page,Math.max(0,Math.ceil(matches.length/limit)-1));
+ const start = selection.page*limit;
+ const shown = matches.slice(start,start+limit);
+ $('catalog-prev').disabled = start===0;
+ $('catalog-next').disabled = start+limit>=matches.length;
+ $('catalog-status').textContent = (shown.length?'Showing '+(start+1)+'–'+(start+shown.length)+' of '+matches.length+' matches. ':'No matches. ')+
+   ({loading:'Loading the Wiki index.',offline:'Wiki unavailable. Showing the local roster.',ready:''})[selection.state];
+ $('catalog-results').replaceChildren(...shown.map(title=>{
+   const item = document.createElement('li');
+   const button = document.createElement('button');
+   button.type = 'button';
+   button.textContent = title;
+   button.addEventListener('click',()=>selectCatalogArticle(selection,title));
+   item.append(button);
+   return item;
+ }));
+}
+function selectCatalogArticle({card,kind},title) {
+ const isPilot = kind==='pilot';
+ const index = isPilot?pilotPages:unitPages;
+ let id = index.findIndex(name=>nameKey(name)===nameKey(title));
+ if (id<0) {
+   id = index.push(title)-1;
+   if(isPilot) pilots.push([title,'Gundam Wiki entry · provisional rating',[],75,75,75,'',0]);
+   else units.push([title,78,78,78,78,'both','',0,'',wikiPage(title)]);
+ }
+ if(isPilot) {
+   cards.forEach(item=>{
+     if (![...item.pilot.options].some(choice=>+choice.value===id)) item.pilot.add(option(pilots[id][0]+' · Gundam Wiki',id));
+   });
+   card.pilot.value = id;
+   if (!pilots[id][2].length) $('swaps').checked = true;
+   cards.forEach(item=>refreshUnits(item,+item.unit.value));
+ } else {
+   $('swaps').checked = true;
+   cards.forEach(item=>refreshUnits(item,item===card?id:+item.unit.value));
+ }
+ $('catalog-dialog').close();
+ invalidate();
+}
+const pilotPages = pilots.map(([name])=>name.replace(/ “[^”]+”/g,''));
+const unitPages = [
+ 'RX-78-2 Gundam','MS-06S Zaku II Commander Type','RX-93 ν Gundam','MSN-04 Sazabi',
+ 'MS-06FZ Zaku II Kai','RX-78NT-1 Gundam NT-1','RX-79［G］Ez-8 Gundam Ez8','MS-07B-3 Gouf Custom',
+ 'MS-06R-2 High Mobility Type Zaku II','MSZ-006 Zeta Gundam','AMX-004 Qubeley','MSZ-010 ΖΖ Gundam',
+ 'F91 Gundam F91','LM314V21 Victory 2 Gundam','GF13-017NJII God Gundam','GF13-001NHII Master Gundam',
+ 'XXXG-00W0 Wing Gundam Zero','OZ-13MS Gundam Epyon','GX-9901-DX Gundam Double X','SYSTEM ∀-99 ∀ Gundam',
+ 'Concept-X 6-1-2 Turn X','GAT-X105+AQM/E-X01 Aile Strike Gundam','ZGMF/A-262PD-P Mighty Strike Freedom Gundam',
+ 'ZGMF-X191M2 Infinite Justice Gundam Type II','ZGMF/A-42S2 Destiny Gundam Spec II','ZGMF-X13A Providence Gundam',
+ 'GN-001 Gundam Exia','GNT-0000 00 Qan［T］','AGE-1 Gundam AGE-1 Normal','RX-0 Unicorn Gundam','MSN-06S Sinanju',
+ 'YG-111 Gundam G-Self','ASW-G-08 Gundam Barbatos Lupus Rex','RX-105 Ξ Gundam','RX-104FF Penelope',
+ 'XVX-016 Gundam Aerial','X-EX01 Gundam Calibarn','MD-0064 Darilbalde','MSJ-105CC Demi Trainer (Chuchu Custom)',
+ 'gMS-Ω GQuuuuuuX','gMS-κ GFreD','XARX-0 Gundam ZERO',
+ 'GNW-20000 Arche Gundam','GAT-X105E+AQM/E-X09S Strike Noir Gundam'
+];
+const imageCache = new Map([
+ ['RX-78-2 Gundam','3/36/01._RX-78-2_Gundam.jpg'],
+ ['Amuro Ray','1/16/MSG-Amuro.png'],
+ ['Char Aznable','9/95/MSG-Char.png'],
+ ['MS-06S Zaku II Commander Type','7/74/Ms-06s-char.jpg'],
+ ['Bernard Wiseman','6/6e/0080-WinP-Bernard-Wiseman.png'],
+ ['Christina Mackenzie','2/28/MSG-0080-Christina.png'],
+ ['Ray Azumi','2/2b/RayAzumi-XARXZERO.png'],
+ ['XARX-0 Gundam ZERO','7/77/XARX-0-GundamZeroFront.png']
+].map(([title,path])=>[title,Promise.resolve('https://static.wikia.nocookie.net/gundam/images/'+path+'/revision/latest/scale-to-width-down/535')]));
+function wikiAsset(value) {
+ return typeof value==='string' && /^https:\/\/static\.wikia\.nocookie\.net\/gundam\/images\//.test(value);
+}
+async function findWikiArtwork(title) {
+ const api = new URLSearchParams({action:'query',format:'json',formatversion:'2',prop:'pageimages',pithumbsize:'560',redirects:'1',origin:'*',titles:title});
+ try {
+   const result = await fetch(wiki+'/api.php?'+api,{credentials:'omit'});
+   if(result.ok) {
+     const data = await result.json();
+     const source = data.query?.pages?.[0]?.thumbnail?.source;
+     if(wikiAsset(source)) return source;
+   }
+ } catch {}
+ // Some Wiki articles only include artwork inside their portable infobox.
+ const parse = new URLSearchParams({action:'parse',format:'json',formatversion:'2',prop:'text',redirects:'1',origin:'*',page:title});
+ try {
+   const result = await fetch(wiki+'/api.php?'+parse,{credentials:'omit'});
+   if(!result.ok) return null;
+   const data = await result.json();
+   const body = new DOMParser().parseFromString(data.parse?.text||'','text/html');
+   for(const image of body.querySelectorAll('aside.portable-infobox figure img')) {
+     const source = image.getAttribute('data-src') || image.getAttribute('src');
+     if(wikiAsset(source)) return source;
+   }
+ } catch {}
+ return null;
+}
+function showWikiArtwork(image,title,alt) {
+ if(image.dataset.wikiTitle===title) return;
+ image.dataset.wikiTitle = title;
+ image.hidden = true;
+ image.removeAttribute('src');
+ image.alt = alt;
+ if(!imageCache.has(title)) imageCache.set(title,findWikiArtwork(title));
+ imageCache.get(title).then(source=>{
+   if(source && image.dataset.wikiTitle===title) image.src = source;
+ });
+}
+
+function createCard(pilotId,unitId) {
+ const key = ++nextId;
+ const node = document.createElement('fieldset');
+ node.className = 'slot';
+ node.innerHTML = '<legend></legend><figure hidden style="margin:0"><img loading="lazy" referrerpolicy="no-referrer" style="width:100%;height:130px;object-fit:contain;background:#172630"><figcaption><a></a></figcaption></figure><label for="p'+key+'">Pilot</label><select id="p'+key+'"></select><label for="u'+key+'">Mobile suit</label><select id="u'+key+'"></select><label hidden>Ray’s provisional pilot rating<input type="number" min="0" max="100" value="75"></label><label hidden>ZERO’s provisional unit rating<input type="number" min="0" max="100" value="78"></label><p></p><div class="row"><a></a><button type="button">Remove</button></div>';
+ node.querySelector('legend').insertAdjacentHTML('afterend','<div class="fighter-identity"><a class="portrait"><span aria-hidden="true"></span><img hidden referrerpolicy="no-referrer"></a><div><strong></strong><small></small></div></div>');
+ node.querySelectorAll('select').forEach((select,i)=>{
+   const search = document.createElement('button');
+   search.type = 'button';
+   search.className = 'wiki-search';
+   search.textContent = i?'Browse Wiki mobile weapons':'Browse Wiki characters';
+   search.addEventListener('click',()=>openCatalog(card,i?'unit':'pilot'));
+   select.insertAdjacentElement('afterend',search);
+ });
+ const [pilot,unit] = node.querySelectorAll('select');
+ const [pilotRating,unitRating] = node.querySelectorAll('label[hidden]');
+ pilotRating.firstChild.textContent='Provisional pilot rating';
+ unitRating.firstChild.textContent='Provisional mobile suit rating';
+ const [portraitLink,credit,source] = node.querySelectorAll('a');
+ const card = {node,pilot,unit,pilotRating,unitRating,credit,source,portraitLink,
+   portrait:portraitLink.querySelector('img'),portraitFallback:portraitLink.querySelector('span'),
+   fighterName:node.querySelector('.fighter-identity strong'),fighterUnit:node.querySelector('.fighter-identity small'),
+   art:node.querySelector('figure'),image:node.querySelector('figure img'),note:node.querySelector('p'),remove:node.querySelector('.row button')};
+ card.portrait.addEventListener('load',()=>{card.portrait.hidden=false;});
+ card.portrait.addEventListener('error',()=>{card.portrait.hidden=true;});
+ card.image.addEventListener('error',()=>{card.image.hidden=true;});
+ card.image.addEventListener('load',()=>{card.image.hidden=false;});
+ pilot.replaceChildren(...pilots.map(([name,title],i)=>option(name+' · '+title,i)));
+ pilot.value = pilotId;
+ pilot.addEventListener('change',()=>refreshUnits(card));
+ unit.addEventListener('change',()=>showCard(card));
+ card.remove.addEventListener('click',()=>{
+   if(cards.length<=2) return;
+   const index = cards.indexOf(card);
+   cards.splice(index,1);
+   node.remove();
+   syncRoster();
+   (cards[index] || cards.at(-1)).pilot.focus();
+   invalidate();
+ });
+ cards.push(card);
+ $('slots').append(node);
+ refreshUnits(card,unitId);
+ return card;
+}
+function syncRoster() {
+ cards.forEach((card,i)=>{
+   card.node.querySelector('legend').textContent = 'Fighter '+(i+1);
+   card.remove.disabled = cards.length<=2;
+   card.remove.setAttribute('aria-label','Remove fighter '+(i+1));
+ });
+ $('add').disabled = cards.length>=12;
+}
+function loadPreset(value) {
+ const preset = presets[value];
+ if (!preset) return;
+ cards = [];
+ $('slots').replaceChildren();
+ $('arena').value = preset.arena;
+ $('range').value = preset.range;
+ $('prep').checked = Boolean(preset.prep);
+ $('swaps').checked = false;
+ $('mode').value = 'full';
+ preset.pairs.forEach(([p,u])=>createCard(p,u));
+ syncRoster();
+ $('error').textContent = '';
+ $('result').hidden = true;
+}
+function randomRoster(size, random = Math.random) {
+ function draw(count) {
+   const pool = Array.from({length:count},(_,index)=>index);
+   return Array.from({length:size},()=>pool.splice(Math.floor(random()*pool.length),1)[0]);
+ }
+ const pilotIds = draw(pilots.length);
+ const unitIds = draw(units.length);
+ return pilotIds.map((id,index)=>[id,unitIds[index]]);
+}
+const personalities = {
+ 'Amuro Ray':'patient','Char Aznable':'patient','Bernard “Bernie” Wiseman':'patient','Christina Mackenzie':'patient',
+ 'Haman Karn':'patient','Domon Kasshu':'aggressive','Master Asia':'aggressive','Heero Yuy':'patient',
+ 'Loran Cehack':'restrained','Kira Yamato':'restrained','Athrun Zala':'patient','Shinn Asuka':'aggressive',
+ 'Banagher Links':'restrained','Suletta Mercury':'restrained','Guel Jeturk':'aggressive'
+};
+const relationshipNotes = [
+ ['Amuro Ray','Char Aznable','rivals','They recognize each other’s habits from their long rivalry. Both expect the other to read the first feint.'],
+ ['Bernard “Bernie” Wiseman','Christina Mackenzie','bond','They know each other away from the battlefield. In this scenario, recognizing the opposing pilot gives both a moment of hesitation.'],
+ ['Domon Kasshu','Master Asia','mentor','Domon recognizes his teacher’s timing. Master Asia knows when his student is about to commit.'],
+ ['Kira Yamato','Athrun Zala','bond','Their friendship and history as opponents make the first attack a difficult decision.'],
+ ['Kira Yamato','Shinn Asuka','rivals','Past confrontations sharpen their focus as they try to anticipate each other’s next move.'],
+ ['Heero Yuy','Zechs Merquise','rivals','Their history as rivals leaves little room for bluffing. Each expects the other to push the duel.'],
+ ['Suletta Mercury','Guel Jeturk','rivals','Their previous duels give them a starting point for reading each other’s movements.']
+];
+const pilotHistories = {
+ 'Amuro Ray': {stance:'war-weary',style:'patient'},
+ 'Ali al-Saachez': {stance:'war-seeking',style:'aggressive'},
+ 'Kira Yamato': {stance:'peace',style:'restrained'},
+ 'Loran Cehack': {stance:'peace',style:'restrained'},
+ 'Hathaway Noa': {stance:'insurgent',style:'patient'},
+ 'Sven Cal Bayang': {stance:'duty',style:'patient'}
+};
+// Imagined dialogue and signed matchup modifiers, in the same order as the pilots.
+const confrontations = [
+ ['Amuro Ray','Ali al-Saachez',[-2,2],
+  'The ease with which Ali talks about war reminds Amuro of how long it took him to climb back into a cockpit after the One Year War. “What do you think happens to the people who have to live through it?” Amuro asks. “I expect them to get better at it,” Ali replies, already pressing forward.',
+  'Amuro takes a moment to answer. Ali uses that pause to set the tempo.'],
+ ['Kira Yamato','Loran Cehack',[1,2],
+  '“I can stop your suit without killing you,” Kira says over the radio. Loran lets the silence sit for a moment. “Then why don’t we both stop?”',
+  'Both pilots leave openings while giving the other room to disengage. Kira can still target the opposing machine’s controls and weapons, while Loran uses the lull to look for a way out of the confrontation.'],
+ ['Setsuna F. Seiei','Ali al-Saachez',[-2,2],
+  'Setsuna recognizes the voice of the man who recruited him as a child. “You still need someone to tell you what you’re fighting for?” Ali asks. Setsuna leaves the channel open, but gives him no answer.',
+  'Ali tries to draw an early commitment. Setsuna has to steady himself before choosing when to engage.'],
+ ['Amuro Ray','Hathaway Noa',[-1,-2],
+  'Hathaway remembers Amuro from the fighting around Axis. “You saw what people could do together,” Hathaway says. “Do you still think waiting is enough?” Amuro keeps his distance. “Tell me who pays for what you’re planning.”',
+  'Recognition makes both pilots slow to commit. Hathaway has more to process before the exchange turns serious.']
+];
+const stanceOf = entry=>pilotHistories[entry.p[0]]?.stance || entry.profile?.stance;
+function confrontation(a,b,rules) {
+ const pair = confrontations.find(([first,second])=>
+   (a.p[0]===first && b.p[0]===second)||(a.p[0]===second && b.p[0]===first));
+ if(pair) {
+   const [first,,points,dialogue,effect] = pair;
+   const scale = rules.range==='far'?0.75:rules.range==='close'?1.25:1;
+   return {points:points[a.p[0]===first?0:1]*scale,story:dialogue+' '+effect};
+ }
+ const left=stanceOf(a),right=stanceOf(b);
+ if (!left || !right) return null;
+ const [peace,other] = left==='peace'?[a,b]:right==='peace'?[b,a]:[];
+ if (peace && stanceOf(other)==='war-seeking') return {
+   points:a===peace?-2:2,
+   story:peace.p[0]+' calls for a pause over the open channel. '+other.p[0]+' keeps coming. The attempt at de-escalation gives the more aggressive pilot the initiative.'
+ };
+ if (peace && stanceOf(other)==='duty') return {
+   points:a===peace?-1:1,
+   story:peace.p[0]+' asks what the fight is supposed to achieve. '+other.p[0]+' stays on task. A moment spent waiting for an answer gives the mission-focused pilot time to act.'
+ };
+ return null;
+}
+function matchup(a,b) {
+ const canon = relationshipNotes.find(([first,second])=>[a.p[0],b.p[0]].includes(first)&&[a.p[0],b.p[0]].includes(second));
+ if (canon) return {type:canon[2],line:canon[3]};
+ if (a.profile?.connections.has(b.page) || b.profile?.connections.has(a.page)) {
+   return {type:'linked',line:'The Gundam Wiki profiles explicitly link '+a.p[0]+' and '+b.p[0]+' in their relationship or family fields.'};
+ }
+ return null;
+}
+function behavior(entry,opponents,rules) {
+ const style = pilotHistories[entry.p[0]]?.style || entry.profile?.style || personalities[entry.p[0]];
+ const stylePoints = style==='aggressive' ? (rules.range==='close'?3:rules.range==='far'?-2:0)
+   : style==='patient' ? (rules.prep || rules.range==='far'?2:0) : style==='restrained' && rules.range==='close'?-1:0;
+ const links = opponents.filter(other=>other!==entry).map(other=>matchup(entry,other)).filter(Boolean);
+ const relationshipPoints = Math.max(-5,Math.min(5,links.reduce((points,link)=>points+
+   (link.type==='bond' ? (style==='restrained'?-4:-2) : link.type==='rivals'?2:link.type==='mentor'?1:0),0)));
+ const confrontationPoints = Math.max(-6,Math.min(6,opponents.filter(other=>other!==entry)
+   .reduce((sum,other)=>sum+(confrontation(entry,other,rules)?.points||0),0)));
+ return {style,stylePoints,relationshipPoints,confrontationPoints};
+}
+function score(entry,rules) {
+ const {p,u,native,pilotOverride,unitOverride} = entry;
+ const [reflex,tactics,improv] = pilotOverride === null ? p.slice(3,6) : Array(3).fill(pilotOverride);
+ const [melee,ranged,mobility,armor] = unitOverride === null ? u.slice(1,5) : Array(4).fill(unitOverride);
+ const pilotBase = (reflex*.48+tactics*.34+improv*.18) * (rules.mode==='pilot' ? 1 : .54);
+ const meleeShare = {close:.78,mid:.47,far:.16}[rules.range];
+ const kit = rules.mode==='pilot' ? 0 : .46*((melee*meleeShare+ranged*(1-meleeShare))*.50+mobility*.30+armor*.20);
+ const cover = rules.arena==='urban' ? (improv-75)*.18 : 0;
+ const ready = rules.prep ? (improv-70)*.29+(tactics-75)*.10 : 0;
+ const unsuitable = rules.mode!=='pilot' && ((rules.arena==='space' && u[5]==='ground') || (rules.arena==='plain' && u[5]==='space'));
+ const terrain = unsuitable ? -22 : cover;
+ const familiarity = rules.mode==='pilot' ? 0 : native ? 4 : -6;
+ const abilities = rules.mode==='full';
+ const req = u[8];
+ const capable = !req || (req==='Native' ? native : req==='Moon' ? rules.arena==='moon' : p[6].startsWith(req));
+ const system = abilities && u[7] && capable ? u[7] : 0;
+ const parts = [['Pilot skill',pilotBase],['Standard unit loadout',kit],['Terrain',terrain],['Preparation',ready],['Unit familiarity',familiarity],[p[6]||'Pilot ability',abilities?p[7]:0],[u[6]||'Unit system',system]];
+ const total = parts.reduce((sum,[,value])=>sum+value,0);
+ const condition = req==='Moon' ? 'lunar arena required' : 'pilot compatibility required';
+ return {parts,total,systemNote:abilities && u[6] && !capable ? u[6]+' inactive · '+condition : ''};
+}
+function randomFor(seedText) {
+ let seed = 2166136261;
+ for (const char of seedText) seed = Math.imul(seed ^ char.codePointAt(0),16777619);
+ return ()=>{
+   seed = (Math.imul(seed,1664525)+1013904223)>>>0;
+   return seed/4294967296;
+ };
+}
+function* simulationSteps(entries,rules) {
+ const standings = entries.map(entry=>{
+   const base = score(entry,rules);
+   const conduct = behavior(entry,entries,rules);
+   base.parts.push(['Personality under these conditions',conduct.stylePoints],['Relationship effects',conduct.relationshipPoints],['Opponent-specific history and values',conduct.confrontationPoints]);
+   return {...entry,...base,...conduct,total:base.total+conduct.stylePoints+conduct.relationshipPoints+conduct.confrontationPoints,wins:0,placement:0,sample:null};
+ });
+ const random = randomFor(JSON.stringify({entries:entries.map(x=>[x.p[0],rules.mode==='pilot'?null:x.u[0],x.pilotOverride,x.unitOverride]),rules:{...rules,swaps:undefined}}));
+ for(let round=0;round<trials;round++){
+   const order = standings.map(entry=>{
+     let roll = 0;
+     for(let i=0;i<5;i++) roll += random()-.5;
+     return {entry,rankScore:entry.total + roll*20};
+   }).sort((a,b)=>b.rankScore-a.rankScore);
+   const winner = order[0].entry;
+   winner.wins++;
+   if(!winner.sample) winner.sample = order.map(({entry,rankScore})=>({name:entry.p[0],rankScore}));
+   order.forEach(({entry},i)=>{entry.placement+=i+1;});
+   if ((round+1)%200===0) yield (round+1)*100/trials;
+ }
+ return standings.sort((a,b)=>b.wins-a.wins || a.placement-b.placement || b.total-a.total);
+}
+function simulate(entries,rules) {
+ const run = simulationSteps(entries,rules);
+ let step = run.next();
+ while (!step.done) step = run.next();
+ return step.value;
+}
+const pct = value => (value*100/trials).toFixed(1)+'%';
+const signed = n => (n>=0?'+':'−')+Math.abs(n).toFixed(1);
+const escapeHtml = value => String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
+function battleRecap(results,rules) {
+ const lineup = new Map(results.map(entry=>[entry.p[0],entry]));
+ const order = results[0].sample.map(({name,rankScore})=>({...lineup.get(name),rankScore}));
+ const [winner,finalist] = order;
+ const who = entry => entry.p[0];
+ const inSuit = entry => who(entry)+(rules.mode==='pilot'?' in a standardized unit':' in '+entry.u[0]);
+ const arena = {
+   urban:'The first silhouettes appear between the colony’s industrial structures, visible only in the gaps between buildings.',
+   space:'The mobile suits come into view across open space, each free to approach from a different vector.',
+   plain:'There is little cover on the open ground. The pilots can see one another long before they come within reach.',
+   moon:'The mobile suits crest the lunar ridges one by one, briefly visible before the terrain hides them again.'
+ }[rules.arena];
+ const distance = {close:'The first exchange begins at close range.',mid:'The fighters start at medium range and have room to choose their approach.',far:'The fighters start far apart, with time to reposition before closing.'}[rules.range];
+ const descriptions = [
+   'reading the opponent’s movement and reacting first',
+   rules.range==='close'?'pressing the suit’s close-range equipment advantage':rules.range==='far'?'making better use of the suit’s ranged equipment':'using the suit’s mobility and weapons to control the exchange',
+   'using the arena to break contact and re-enter on better terms',
+   'putting prior preparation to use as the fight develops',
+   'getting more from familiar mobile suit controls',
+   null,
+   null,
+   'holding to a tempo that fits the engagement',
+   'keeping composure as old loyalties and rivalries come into play',
+   'handling the other pilot’s challenge on the radio'
+ ];
+ const edge = (ahead,behind) => {
+   const ranked = ahead.parts.map(([name,value],i)=>({name,i,delta:value-behind.parts[i][1]})).sort((a,b)=>b.delta-a.delta);
+   const best = ranked[0];
+   if(best.delta<0.05) return '';
+   if(best.i===2 && behind.parts[2][1]<0) return 'operating in terrain that limits the other suit';
+   return descriptions[best.i] || 'bringing '+best.name+' into play';
+ };
+ const advance = edge(winner,finalist);
+ const reply = edge(finalist,winner);
+ const margin = winner.rankScore-finalist.rankScore;
+ const temperament = {
+   patient:'holds position long enough to read the other pilot’s approach',
+   aggressive:'tries to dictate the opening tempo',
+   restrained:'looks for a way to stop the opposing suit while limiting harm'
+ };
+ const opening = arena+' '+distance+(rules.prep?' The pilots have had time to study the arena, and the opening moves put those plans to the test.':'');
+ const relationships = [];
+ order.forEach((entry,i)=>order.slice(i+1).forEach(other=>{
+   const clash = confrontation(entry,other,rules);
+   if (clash) {
+     relationships.push(clash.story);
+     return;
+   }
+   const connection = matchup(entry,other);
+   if(connection) relationships.push(connection.type==='linked'
+     ? who(entry)+' and '+who(other)+' bring a documented personal connection into the encounter, though their response to it is uncertain.'
+     : who(entry)+' and '+who(other)+' have history. '+connection.line);
+ }));
+ const eliminated = order.slice(2).reverse();
+ const eliminations = eliminated.map((entry,i)=>{
+   const rival = order[order.length-i-2];
+   const reason = edge(rival,entry);
+   const transition = i===0?'The opening exchanges are barely over when ':i===eliminated.length-1?'As the field closes around the two finalists, ':'As the fight moves on, ';
+   return transition+inSuit(entry)+' falls out of contention.'+(reason?' Nearby, '+who(rival)+' is still in the fight, '+reason+'.':'');
+ });
+ const final = (eliminated.length?'That leaves ':'Across the gap, ')+inSuit(winner)+(eliminated.length?' and ':' picks out ')+inSuit(finalist)+'. '+
+   [winner,finalist].filter(entry=>entry.style).map(entry=>who(entry)+' '+temperament[entry.style]+'. ').join('')+
+   (reply?who(finalist)+' keeps the pressure on by '+reply+'. ':'')+
+   (advance?who(winner)+' answers by '+advance+'. ':who(winner)+' finds an opening late in the exchange. ')+
+   who(finalist)+(margin<5?' gives ground after a close exchange and finally withdraws.':' can no longer stay in the fight and breaks away. ');
+ const aftermath = 'When the last exchange ends, '+who(winner)+' has the field.';
+ return [
+   [opening,...relationships].join(' '),
+   ...eliminations,
+   final.trim()+' '+aftermath
+ ];
+}
+function renderResults(results,rules) {
+ const [winner,second] = results;
+ const pilotOnly = rules.mode==='pilot';
+ const differentiators = winner.parts.map(([name,value],i)=>({
+   name,value,edge:value-second.parts[i][1],
+   opponent:second.parts[i][0],index:i
+ })).sort((a,b)=>b.edge-a.edge);
+ const edges = differentiators.filter(item=>item.edge>.049).slice(0,3);
+ const hazards = differentiators.filter(item=>item.edge<-.049).sort((a,b)=>a.edge-b.edge);
+ const edgeText = item => item.name + (item.index>=5 && item.opponent!==item.name ? ' versus '+item.opponent.toLowerCase() : '');
+ const tied = winner.wins === second.wins;
+ const provisional = results.some(e=>e.pilotOverride!==null || e.unitOverride!==null);
+ const name = entry=>escapeHtml(entry.p[0]);
+ const suit = entry=>pilotOnly?'Standardized unit':escapeHtml(entry.u[0]);
+ $('outcome').innerHTML = '<p class="tag">'+(tied?'Tied win share · average finish breaks the tie':'Projected winner')+'</p><h3 class="winner" tabindex="-1">'+name(winner)+'</h3><p>'+suit(winner)+' · <strong>'+pct(winner.wins)+'</strong> of 4,000 trials</p>'+
+ '<p>Closest challenger: <strong>'+name(second)+'</strong> ('+pct(second.wins)+'). '+(edges.length?'The winner’s largest modeled edges are '+edges.map(edgeText).join(', ')+'.':'Variation drove the result alongside an even score profile.')+(hazards.length?' '+name(second)+' leads in '+edgeText(hazards[0])+'.':'')+'</p>'+
+ (provisional?'<p class="error">This match includes editable provisional ratings. Treat the win shares as sensitive to those assumptions.</p>':'')+
+ '<div class="table" tabindex="0" role="region" aria-label="Battle standings"><table><caption>Standings across all trials</caption><thead><tr><th scope="col">Rank</th><th scope="col">Pilot and unit</th><th scope="col">Win share</th><th scope="col">Average finish</th></tr></thead><tbody>'+
+ results.map((x,i)=>'<tr><td>'+(i+1)+'</td><th scope="row">'+name(x)+'<br><small>'+suit(x)+'</small></th><td>'+pct(x.wins)+'<meter min="0" max="4000" value="'+x.wins+'" aria-label="Win share for '+name(x)+'"></meter></td><td>'+(x.placement/trials).toFixed(2)+'</td></tr>').join('')+
+ '</tbody></table></div><details><summary>Score breakdown by fighter</summary>'+results.map(x=>'<h4>'+name(x)+' · '+x.total.toFixed(1)+'</h4><ul>'+x.parts.filter(([,v])=>Math.abs(v)>=.049).map(([label,v])=>'<li>'+label+' '+signed(v)+'</li>').join('')+(x.systemNote?'<li>'+x.systemNote+'</li>':'')+'</ul>').join('')+
+ '</details>';
+ $('result').hidden = false;
+ if (document.activeElement===$('skip-story')) $('outcome').querySelector('h3').focus();
+}
+const pause = ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function playBattle(entries,rules) {
+ const version = ++activeRun;
+ revealAll = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ $('story').replaceChildren();
+ $('outcome').replaceChildren();
+ $('simulation-progress').value = 0;
+ $('simulation-status').textContent = 'Reading pilot profiles · 0%';
+ $('skip-story').disabled = false;
+ $('result').hidden = false;
+ $('result-title').focus();
+ await Promise.all(entries.map(async entry=>{
+   const [profile,suit] = await Promise.all([wikiProfile(entry.page),entry.native || rules.mode==='pilot'?null:wikiProfile(entry.unitPage)]);
+   entry.profile = profile;
+   if(suit?.connections.has(entry.page)) entry.native = true;
+ }));
+ if(version!==activeRun) return;
+ const run = simulationSteps(entries,rules);
+ let step = run.next();
+ while (!step.done && version===activeRun) {
+   $('simulation-progress').value = step.value;
+   $('simulation-status').textContent = 'Running trials · '+step.value+'%';
+   await pause(revealAll?0:30);
+   step = run.next();
+ }
+ if(version!==activeRun) return;
+ $('simulation-status').textContent = 'Simulation complete · 100%';
+ const segmenter = new Intl.Segmenter('en',{granularity:'sentence'});
+ for(const story of battleRecap(step.value,rules)) {
+   const paragraph = document.createElement('p');
+   $('story').append(paragraph);
+   for(const {segment} of segmenter.segment(story)) {
+     if(version!==activeRun) return;
+     const sentence = document.createElement('span');
+     sentence.textContent = segment;
+     if(!revealAll) sentence.className='story-sentence';
+     paragraph.append(sentence);
+     if(!revealAll) await pause(200);
+   }
+ }
+ if(version!==activeRun) return;
+ renderResults(step.value,rules);
+ $('skip-story').disabled = true;
+}
+if (typeof document !== 'undefined') {
+ $('catalog-query').addEventListener('input',()=>{ if(catalogSelection) catalogSelection.page=0; renderCatalog(); });
+ $('catalog-prev').addEventListener('click',()=>{catalogSelection.page--;renderCatalog();});
+ $('catalog-next').addEventListener('click',()=>{catalogSelection.page++;renderCatalog();});
+ $('skip-story').addEventListener('click',()=>{revealAll=true;});
+ const heroImage = document.querySelector('.hero img');
+ heroImage.addEventListener('error',()=>{heroImage.hidden = true;});
+ heroImage.addEventListener('load',()=>{heroImage.hidden = false;});
+ showWikiArtwork(heroImage,unitPages[0],'RX-78-2 Gundam mobile suit');
+ $('random').addEventListener('click',()=>{
+   const picks = randomRoster(cards.length);
+   const wasPilotOnly = $('mode').value === 'pilot';
+   $('swaps').checked = true;
+   if (wasPilotOnly) $('mode').value = 'machine';
+   cards = [];
+   $('slots').replaceChildren();
+   picks.forEach(([pilot,unit])=>createCard(pilot,unit));
+   syncRoster();
+   invalidate();
+   $('random-status').textContent = wasPilotOnly
+     ? 'Random pilots and mobile suits selected. Standard equipment mode is active so the selected units affect the result.'
+     : 'Random pilots and mobile suits selected. Hypothetical unit swaps are enabled.';
+   $('setup').requestSubmit();
+ });
+ $('setup').addEventListener('change',event=>{
+   $('random-status').textContent = '';
+   if(event.target.id==='preset') return;
+   if(event.target.id==='swaps') cards.forEach(c=>refreshUnits(c,+c.unit.value));
+   if(event.target.id==='mode') cards.forEach(showCard);
+   invalidate();
+ });
+ $('preset').addEventListener('change',event=>loadPreset(event.target.value));
+ $('add').addEventListener('click',()=>{
+   const used = new Set(cards.map(c=>+c.pilot.value));
+   const pilot = pilots.findIndex((_,i)=>!used.has(i));
+   createCard(pilot).pilot.focus();
+   syncRoster();
+   invalidate();
+ });
+ $('setup').addEventListener('submit',event=>{
+   event.preventDefault();
+   const rules = conditions();
+   const picks = cards.map(card=>+card.pilot.value);
+   if(new Set(picks).size!==picks.length) {
+     $('error').textContent = 'Choose a different pilot for each fighter.';
+     cards[picks.findIndex((id,i)=>picks.indexOf(id)!==i)].pilot.focus();
+     $('result').hidden = true;
+     return;
+   }
+   $('error').textContent = '';
+   const entries = cards.map(card=>{
+     const pilotId = +card.pilot.value;
+     const unitId = +card.unit.value;
+     const p = pilots[pilotId];
+     return {p,u:units[unitId],native:p[2].includes(unitId),page:pilotPages[pilotId],unitPage:unitPages[unitId],
+       pilotOverride:provisionalPilot(pilotId) ? Number(card.pilotRating.querySelector('input').value||75) : null,
+       unitOverride:rules.mode!=='pilot' && provisionalUnit(unitId) ? Number(card.unitRating.querySelector('input').value||78) : null};
+   });
+   playBattle(entries,rules);
+ });
+ loadPreset('classic');
+}
+if(typeof module!=='undefined') module.exports = {score,simulate,pilots,units,presets,trials,randomRoster,pilotPages,unitPages,battleRecap,categoryCatalog,simulationSteps,confrontation};
+
+
+</script></html>
