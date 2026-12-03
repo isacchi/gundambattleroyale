@@ -19,7 +19,7 @@ select,input[type=number],button{border-radius:12px}
 #random{background:#244b46;color:#e4fff4;border-color:#6bb9a5}
 button:not(:disabled):hover{filter:brightness(1.17)}
 #random-status:empty{display:none}#random-status{margin:.75rem 0;color:var(--mint);font-size:.9rem}
-.recap{margin:1.4rem 0;padding:1.1rem 1.25rem;border:1px solid var(--line);border-radius:18px;background:#0b1620}.recap ol{padding-inline-start:1.45rem}.recap li{padding:.45rem .15rem}.recap li strong{color:var(--mint)}.recap li p{margin:.2rem 0 .15rem}dialog{width:min(720px,calc(100% - 2rem));max-height:85vh;border:1px solid var(--line);border-radius:20px;background:var(--panel);color:inherit;padding:1rem 1.3rem}dialog::backdrop{background:#05090dd9}.wiki-search{width:100%;margin:.35rem 0;background:transparent;color:var(--mint);font-size:.85rem}.catalog-results{list-style:none;margin:.5rem 0;padding:0;max-height:44vh;overflow:auto}.catalog-results button{width:100%;text-align:left}.catalog-results li{margin:.2rem 0}input[type=search]{width:100%;min-height:44px;border:1px solid #54717f;border-radius:10px;padding:.6rem;font:inherit;background:#0a131c;color:inherit}progress{width:100%;accent-color:var(--mint);height:1rem}.story-sentence{animation:story-in .25s ease both}.recap li strong{display:block}.recap li span{display:inline}@keyframes story-in{from{opacity:0}to{opacity:1}}@media(prefers-reduced-motion:reduce){.story-sentence{animation:none}}#story{max-width:72ch}#story p{margin:.85rem 0;line-height:1.75}input[list]{width:100%;min-height:44px;padding:.65rem .8rem;background:#0a131c;border:1px solid #54717f;border-radius:12px;color:inherit;font:inherit}input[list]:disabled{opacity:.65}input[list]:focus-visible{outline:2px solid var(--mint);outline-offset:2px}</style>
+.recap{margin:1.4rem 0;padding:1.1rem 1.25rem;border:1px solid var(--line);border-radius:18px;background:#0b1620}.recap ol{padding-inline-start:1.45rem}.recap li{padding:.45rem .15rem}.recap li strong{color:var(--mint)}.recap li p{margin:.2rem 0 .15rem}dialog{width:min(720px,calc(100% - 2rem));max-height:85vh;border:1px solid var(--line);border-radius:20px;background:var(--panel);color:inherit;padding:1rem 1.3rem}dialog::backdrop{background:#05090dd9}.wiki-search{width:100%;margin:.35rem 0;background:transparent;color:var(--mint);font-size:.85rem}.catalog-results{list-style:none;margin:.5rem 0;padding:0;max-height:44vh;overflow:auto}.catalog-results button{width:100%;text-align:left}.catalog-results li{margin:.2rem 0}input[type=search]{width:100%;min-height:44px;border:1px solid #54717f;border-radius:10px;padding:.6rem;font:inherit;background:#0a131c;color:inherit}progress{width:100%;accent-color:var(--mint);height:1rem}.story-sentence{animation:story-in .25s ease both}.recap li strong{display:block}.recap li span{display:inline}@keyframes story-in{from{opacity:0}to{opacity:1}}@media(prefers-reduced-motion:reduce){.story-sentence{animation:none}}#story{max-width:72ch}#story p{margin:.85rem 0;line-height:1.75}input[list]{width:100%;min-height:44px;padding:.65rem .8rem;background:#0a131c;border:1px solid #54717f;border-radius:12px;color:inherit;font:inherit}input[list]:disabled{opacity:.65}input[list]:focus-visible{outline:2px solid var(--mint);outline-offset:2px}.source-button{border:1px solid #54717f;border-radius:8px;padding:.35rem .55rem;text-decoration:none;display:inline-flex;min-height:36px;align-items:center}.source-button[hidden]{display:none}.source-button:hover{background:#193341}</style>
 <header><nav aria-label="Main"><strong>Gundam Battle Royale</strong><div class="row"><a href="#setup">Simulator</a><a href="#method">Method &amp; sources</a></div></nav></header><a class="skip" href="#setup">Skip to simulator</a>
 <main><section class="hero" aria-labelledby="title"><div><div class="tag">Cross-timeline matchup simulator</div><h1 id="title">Gundam <span>Battle Royale</span></h1><p>From the RX-78-2 to Gundam ZERO. Build a roster, set the rules, and see who comes out on top.</p></div><figure><img hidden alt="RX-78-2 Gundam mobile suit" referrerpolicy="no-referrer"><figcaption><a href="https://gundam.fandom.com/wiki/RX-78-2_Gundam">RX-78-2 Gundam · Gundam Wiki</a></figcaption></figure></section>
 <noscript><p>The simulator requires JavaScript.</p></noscript>
@@ -28,10 +28,10 @@ button:not(:disabled):hover{filter:brightness(1.17)}
 <label for="mode">Ability rules</label><select id="mode"><option value="full">Pilot and unit abilities</option><option value="machine">Standard equipment only</option><option value="pilot">Piloting skill only · equal units</option></select>
 <label for="arena">Arena</label><select id="arena"><option value="urban">Industrial colony</option><option value="space">Open space</option><option value="plain">Open terrain</option><option value="moon">Lunar surface</option><option value="sky">Atmospheric flight</option><option value="surface">Water surface</option><option value="underwater">Underwater</option></select>
 <label for="range">Starting distance</label><select id="range"><option value="close">Close</option><option value="mid" selected>Medium</option><option value="far">Long</option></select>
-<label><input type="checkbox" id="prep"> Preparation time for every pilot</label><label><input type="checkbox" id="swaps"> Allow non-canon unit swaps</label>
+<label><input type="checkbox" id="prep"> Preparation time for every pilot</label>
 <button class="primary" type="submit">Run simulation</button><p class="error" role="alert" id="error"></p></section></div></form>
 <section class="results" id="result" aria-labelledby="result-title" hidden><h2 id="result-title" tabindex="-1">Battle replay</h2><progress id="simulation-progress" max="100" value="0" aria-label="Simulation progress"></progress><p id="simulation-status"></p><button type="button" id="skip-story">Show full story</button><section class="recap" aria-labelledby="recap-title"><h3 id="recap-title">How the battle unfolded</h3><p class="muted">A fictional retelling of one sampled trial.</p><div id="story"></div></section><div id="outcome" role="region" aria-label="Final verdict and standings"></div></section>
-<section class="panel" id="method"><h2>Method &amp; sources</h2><details><summary>How the simulator picks a winner</summary><p>GGET pilot and unit entries use normalized maximum stats before optional or situational buffs. Pilot ranged and melee stats are weighted by opening distance. Unit HP, EN, attack, defense, mobility and movement contribute to loadout. Older entries without a verified GGET match use simulator estimates. The GGET figures are game-balance inputs to this independent simulation.</p><p>GGET terrain suitability contributes +12 for full suitability, −12 for limited suitability or −40 for unsupported terrain before any arena cover adjustment. Proven familiarity contributes +15, a shared series gives +2 as a proxy, and other unfamiliar pairings receive −11 or −6 with preparation. Gundam Wiki provides historical context, documented relationships and piloting evidence.</p><p><a href="https://soshage.com/gget/character">GGET pilot database</a> · <a href="https://soshage.com/gget/unit">GGET unit database</a> · <a href="https://gundam.fandom.com">The Gundam Wiki</a></p><p>The model assigns fictional 0–100 ratings for reflexes, tactics, improvisation, firepower, mobility and armor. The selected range changes the mix of close and ranged firepower. Arena, preparation, familiarity and enabled abilities contribute separate score adjustments. In the piloting-only mode, all fighters use identical units and the model scores pilot traits, terrain and preparation.</p><p>The simulator runs 4,000 seeded trials. Each trial adds a mix of five uniform random rolls to every fighter’s rating, then sorts the resulting scores. Win share is the fraction of trials in which a fighter finishes first. The sample elimination order comes from a trial won by the overall favorite. All fighters start independently, with standard resources and no outside support. Results are fan estimates. The model abstracts combat into relative effectiveness and uncertainty.</p><p>Wiki catalog entries and the XARX-ZERO pairing start with editable provisional ratings. Temperament adjusts fit with the opening range and preparation. Documented rivalries, mentorships, and personal bonds can add familiarity or hesitation. The recap uses these effects to interpret one trial.</p></details><details><summary>Reference material and artwork</summary><ul><li><a href="https://en.gundam-official.com/series?view=list">GUNDAM Official series catalog</a></li><li><a href="https://en.gundam-official.com/titles/rg-project/xarx-zero/">RG XARX-ZERO official character and mecha profiles</a></li><li><a href="https://en.gundam-official.com/gquuuuuux/mecha/">GQuuuuuuX official mecha profiles</a></li><li><a href="https://en.gundam-official.com/hathaway/">Gundam Hathaway official site</a></li><li><a href="https://gget.ggame.jp/en/titles/detail.php?t=g6nz8fyc">Bandai Namco · Turn A’s Moonlight Butterfly</a></li><li><a href="https://en.gundam-official.com/news/i/news/goods/01_6703">GUNDAM Official · Norris’s Gouf Custom equipment</a></li><li><a href="https://www.mahq.net/">MAHQ · Mobile suit profiles and specifications</a></li></ul><p>Gundam imagery and names belong to their respective rights holders. Pilot and mobile suit artwork is sourced from the Gundam Wiki. Each image links to its Wiki article.</p></details></section></main>
+<section class="panel" id="method"><h2>Method &amp; sources</h2><details><summary>How the simulator picks a winner</summary><p>GGET pilot and unit entries use normalized maximum stats before optional or situational buffs. Pilot ranged and melee stats are weighted by opening distance. Unit HP, EN, attack, defense, mobility and movement contribute to loadout. Older entries without a verified GGET match use simulator estimates. The GGET figures are game-balance inputs to this independent simulation.</p><p>GGET terrain suitability contributes +12 for full suitability, −12 for limited suitability or −40 for unsupported terrain before any arena cover adjustment. Signature pairing adds +10 familiarity, +6 pilot performance and +8 unit performance. Other documented pairings get +8 familiarity. A shared series gives +2 as a proxy, and unfamiliar pairings receive −11 or −6 with preparation. Every unit can be assigned to every pilot. Gundam Wiki provides historical context, documented relationships and piloting evidence.</p><p><a href="https://soshage.com/gget/character">GGET pilot database</a> · <a href="https://soshage.com/gget/unit">GGET unit database</a> · <a href="https://gundam.fandom.com">The Gundam Wiki</a></p><p>The model assigns fictional 0–100 ratings for reflexes, tactics, improvisation, firepower, mobility and armor. The selected range changes the mix of close and ranged firepower. Arena, preparation, familiarity and enabled abilities contribute separate score adjustments. In the piloting-only mode, all fighters use identical units and the model scores pilot traits, terrain and preparation.</p><p>The simulator runs 4,000 seeded trials. Each trial adds a mix of five uniform random rolls to every fighter’s rating, then sorts the resulting scores. Win share is the fraction of trials in which a fighter finishes first. The sample elimination order comes from a trial won by the overall favorite. All fighters start independently, with standard resources and no outside support. Results are fan estimates. The model abstracts combat into relative effectiveness and uncertainty.</p><p>Wiki catalog entries and the XARX-ZERO pairing start with editable provisional ratings. Temperament adjusts fit with the opening range and preparation. Documented rivalries, mentorships, and personal bonds can add familiarity or hesitation. The recap uses these effects to interpret one trial.</p></details><details><summary>Reference material and artwork</summary><ul><li><a href="https://en.gundam-official.com/series?view=list">GUNDAM Official series catalog</a></li><li><a href="https://en.gundam-official.com/titles/rg-project/xarx-zero/">RG XARX-ZERO official character and mecha profiles</a></li><li><a href="https://en.gundam-official.com/gquuuuuux/mecha/">GQuuuuuuX official mecha profiles</a></li><li><a href="https://en.gundam-official.com/hathaway/">Gundam Hathaway official site</a></li><li><a href="https://gget.ggame.jp/en/titles/detail.php?t=g6nz8fyc">Bandai Namco · Turn A’s Moonlight Butterfly</a></li><li><a href="https://en.gundam-official.com/news/i/news/goods/01_6703">GUNDAM Official · Norris’s Gouf Custom equipment</a></li><li><a href="https://www.mahq.net/">MAHQ · Mobile suit profiles and specifications</a></li></ul><p>Gundam imagery and names belong to their respective rights holders. Pilot and mobile suit artwork is sourced from the Gundam Wiki. Each image links to its Wiki article.</p></details></section></main>
 <dialog id="catalog-dialog" aria-labelledby="catalog-title"><form method="dialog" class="row"><h2 id="catalog-title">Gundam Wiki catalog</h2><button>Close</button></form><label for="catalog-query">Search article names</label><input id="catalog-query" type="search" autofocus><p class="muted">The Wiki indexes characters and mobile weapons broadly. Unrated entries receive editable estimates.</p><p id="catalog-status" role="status"></p><ul class="catalog-results" id="catalog-results"></ul><div class="row"><button type="button" id="catalog-prev">Previous results</button><button type="button" id="catalog-next">Next results</button></div></dialog><footer>Unofficial fan simulator · Gundam Battle Royale</footer>
 <script>
 // GGET public catalog. Numeric stats and identifiers only.
@@ -155,7 +155,7 @@ let nextId = 0;
 let activeRun = 0;
 let revealAll = false;
 function conditions() {
- return {mode:$('mode').value,arena:$('arena').value,range:$('range').value,prep:$('prep').checked,swaps:$('swaps').checked};
+ return {mode:$('mode').value,arena:$('arena').value,range:$('range').value,prep:$('prep').checked};
 }
 function invalidate() {
  activeRun++;
@@ -165,10 +165,9 @@ function invalidate() {
 }
 function refreshUnits(card, preferred) {
  const p = pilots[+card.pilot.value];
- const choices = $('swaps').checked ? units.map((_,i)=>i) : [...p[2]];
- if (!choices.length) choices.push(...units.map((_,i)=>i));
+ const choices = units.map((_,i)=>i);
  card.unit.replaceChildren(...choices.map(i=>option(unitOptionLabels.get(i)||units[i][0],i)));
- card.unit.value = choices.includes(preferred) ? preferred : choices[0];
+ card.unit.value = choices.includes(preferred) ? preferred : p[2][0] ?? choices[0];
  showCard(card);
 }
 function showCard(card) {
@@ -193,13 +192,16 @@ function showCard(card) {
  card.unitRating.hidden = equal || !provisionalUnit(+card.unit.value);
  card.pilotRating.querySelector('input').disabled = card.pilotRating.hidden;
  card.unitRating.querySelector('input').disabled = card.unitRating.hidden;
- card.note.textContent = p[1] + (equal ? ' · Standardized unit' : p[2].includes(+card.unit.value) ? ' · Canon pairing' : ' · Hypothetical pairing');
+ card.note.textContent = p[1] + (equal ? ' · Standardized unit' : p[2].includes(+card.unit.value) ? ' · Signature pairing' : ' · Hypothetical pairing');
  const numericPilot = pilotStats.get(p);
  const numericUnit = unitStats.get(u);
  card.pilotDataLink.hidden = !numericPilot;
  if(numericPilot) card.pilotDataLink.href = 'https://soshage.com/gget/character/'+numericPilot.id;
- card.source.href = numericUnit ? 'https://soshage.com/gget/unit/'+numericUnit.id : u[9] || wikiPage(unitPage);
- card.source.textContent = numericUnit ? 'GGET unit stats' : 'Open unit reference';
+ card.pilotWikiLink.href = wikiPage(pilotPage);
+ card.unitWikiLink.href = wikiPage(unitPage);
+ card.source.hidden = !numericUnit;
+ if(numericUnit) card.source.href = 'https://soshage.com/gget/unit/'+numericUnit.id;
+ card.source.textContent = 'GGET unit stats';
  card.art.hidden = equal;
  if (!equal) {
    showWikiArtwork(card.image,unitPage,u[0]+' reference image');
@@ -258,6 +260,7 @@ function wikiProfile(title) {
      const doc = new DOMParser().parseFromString(data.parse?.text||'','text/html');
      const traits = [];
      const connections = new Set();
+     const knownPilots = new Set();
      for (const heading of doc.querySelectorAll('h2,h3')) {
        if (!/^personality\b/i.test(heading.querySelector('.mw-headline')?.textContent||heading.textContent.trim())) continue;
        let paragraph = (heading.parentElement.classList.contains('mw-heading')?heading.parentElement:heading).nextElementSibling;
@@ -267,11 +270,16 @@ function wikiProfile(title) {
        }
      }
      for (const row of doc.querySelectorAll('.portable-infobox .pi-item')) {
-       if (!/^(relatives|family|relationships|known pilots)$/i.test(row.querySelector('.pi-data-label')?.textContent.trim()||'')) continue;
-       for (const link of row.querySelectorAll('.pi-data-value a[title]')) connections.add(link.title);
+       const label = row.querySelector('.pi-data-label')?.textContent.trim() || '';
+       const target = /^known pilots?$/i.test(label) ? knownPilots
+         : /^(relatives|family|relationships)$/i.test(label) ? connections : null;
+       if (!target) continue;
+       for (const link of row.querySelectorAll('.pi-data-value a[title]')) {
+         if (!link.title.includes(':')) target.add(link.title);
+       }
      }
      const text = traits.join(' ');
-     return {style:classifyPersonality(text),stance:/pacifis[mt]|abhors violence/i.test(text)?'peace':null,connections};
+     return {style:classifyPersonality(text),stance:/pacifis[mt]|abhors violence/i.test(text)?'peace':null,connections,knownPilots};
    } catch { return {style:null,connections:new Set()}; }
  })());
  return profileCache.get(title);
@@ -335,10 +343,8 @@ function selectCatalogArticle({card,kind},title) {
      if (![...item.pilot.options].some(choice=>+choice.value===id)) item.pilot.add(option(pilots[id][0]+' · Gundam Wiki',id));
    });
    card.pilot.value = id;
-   if (!pilots[id][2].length) $('swaps').checked = true;
    cards.forEach(item=>refreshUnits(item,+item.unit.value));
  } else {
-   $('swaps').checked = true;
    cards.forEach(item=>refreshUnits(item,item===card?id:+item.unit.value));
  }
  $('catalog-dialog').close();
@@ -475,8 +481,13 @@ function createCard(pilotId,unitId) {
  const [portraitLink,credit,source] = node.querySelectorAll('a');
  const pilotDataLink = document.createElement('a');
  pilotDataLink.textContent = 'GGET pilot stats';
- source.before(pilotDataLink);
- const card = {node,pilot,unit,pilotSearch,unitSearch,pilotRating,unitRating,credit,source,pilotDataLink,portraitLink,
+ const pilotWikiLink = document.createElement('a');
+ pilotWikiLink.textContent = 'Pilot Wiki';
+ const unitWikiLink = document.createElement('a');
+ unitWikiLink.textContent = 'Unit Wiki';
+ source.before(pilotWikiLink,pilotDataLink,unitWikiLink);
+ [pilotWikiLink,pilotDataLink,unitWikiLink,source].forEach(link=>{link.className='source-button';link.target='_blank';link.rel='noopener noreferrer';});
+ const card = {node,pilot,unit,pilotSearch,unitSearch,pilotRating,unitRating,credit,source,pilotDataLink,pilotWikiLink,unitWikiLink,portraitLink,
    portrait:portraitLink.querySelector('img'),portraitFallback:portraitLink.querySelector('span'),
    fighterName:node.querySelector('.fighter-identity strong'),fighterUnit:node.querySelector('.fighter-identity small'),
    art:node.querySelector('figure'),image:node.querySelector('figure img'),note:node.querySelector('p'),remove:node.querySelector('.row button')};
@@ -486,7 +497,7 @@ function createCard(pilotId,unitId) {
  card.image.addEventListener('load',()=>{card.image.hidden=false;});
  pilot.replaceChildren(...pilots.map(([name,title],i)=>option(pilotOptionLabels.get(i)||name+' · '+title,i)));
  pilot.value = pilotId;
- pilot.addEventListener('change',()=>refreshUnits(card));
+ pilot.addEventListener('change',()=>refreshUnits(card,+unit.value));
  unit.addEventListener('change',()=>showCard(card));
  card.remove.addEventListener('click',()=>{
    if(cards.length<=2) return;
@@ -518,7 +529,6 @@ function loadPreset(value) {
  $('arena').value = preset.arena;
  $('range').value = preset.range;
  $('prep').checked = Boolean(preset.prep);
- $('swaps').checked = true;
  $('mode').value = 'full';
  preset.pairs.forEach(([p,u])=>createCard(p,u));
  syncRoster();
@@ -648,7 +658,7 @@ function radioExchange(speaker,opponent,rules) {
  };
 }
 function score(entry,rules) {
- const {p,u,native,pilotOverride,unitOverride} = entry;
+ const {p,u,native,documented,pilotOverride,unitOverride} = entry;
  const pilotData = pilotStats.get(p);
  const unitData = unitStats.get(u);
  const meleeShare = {close:.78,mid:.47,far:.16}[rules.range];
@@ -671,15 +681,17 @@ function score(entry,rules) {
  const aptitude = unitData?.terrain[arenaType];
  const terrain = cover+(rules.mode==='pilot'?0:aptitude===3?12:aptitude===2?-12:aptitude===1?-40:unsuitable?-35:5);
  const related = pilotData && unitData && pilotData.series.some(series=>unitData.series.includes(series));
- const familiarity = rules.mode==='pilot' ? 0 : native ? 15 : related ? 2 : rules.prep ? -6 : -11;
+ const familiarity = rules.mode==='pilot' ? 0 : native ? 10 : documented ? 8 : related ? 2 : rules.prep ? -6 : -11;
+ const signaturePilot = native && rules.mode!=='pilot' ? 6 : 0;
+ const signatureUnit = native && rules.mode!=='pilot' ? 8 : 0;
  const abilities = rules.mode==='full';
  const req = u[8];
- const capable = !req || (req==='Native' ? native : req==='Moon' ? rules.arena==='moon' : p[6].startsWith(req));
+ const capable = !req || (req==='Native' ? (native || documented) : req==='Moon' ? rules.arena==='moon' : p[6].startsWith(req));
  const system = abilities && u[7] && capable ? u[7] : 0;
- const parts = [['Pilot skill',pilotBase],['Standard unit loadout',kit],['Terrain',terrain],['Preparation',ready],['Unit familiarity',familiarity],[p[6]||'Pilot ability',abilities?p[7]:0],[u[6]||'Unit system',system]];
+ const parts = [['Pilot skill',pilotBase],['Standard unit loadout',kit],['Terrain',terrain],['Preparation',ready],['Unit familiarity',familiarity],[p[6]||'Pilot ability',abilities?p[7]:0],[u[6]||'Unit system',system],['Signature pairing · pilot performance',signaturePilot],['Signature pairing · unit performance',signatureUnit]];
  const total = parts.reduce((sum,[,value])=>sum+value,0);
  const condition = req==='Moon' ? 'lunar arena required' : 'pilot compatibility required';
- return {parts,total,systemNote:abilities && u[6] && !capable ? u[6]+' inactive · '+condition : ''};
+ return {parts,total,aptitude,unitNumbers,systemNote:abilities && u[6] && !capable ? u[6]+' inactive · '+condition : ''};
 }
 function randomFor(seedText) {
  let seed = 2166136261;
@@ -690,13 +702,14 @@ function randomFor(seedText) {
  };
 }
 function* simulationSteps(entries,rules) {
- const standings = entries.map(entry=>{
+ const orderedEntries = [...entries].sort((a,b)=>a.p[0].localeCompare(b.p[0]));
+ const standings = orderedEntries.map(entry=>{
    const base = score(entry,rules);
    const conduct = behavior(entry,entries,rules);
    base.parts.push(['Personality under these conditions',conduct.stylePoints],['Relationship effects',conduct.relationshipPoints],['Opponent-specific history and values',conduct.confrontationPoints],['Radio exchange · initiative',conduct.radioPoints]);
    return {...entry,...base,...conduct,total:base.total+conduct.stylePoints+conduct.relationshipPoints+conduct.confrontationPoints+conduct.radioPoints,wins:0,placement:0,sample:null};
  });
- const random = randomFor(JSON.stringify({entries:entries.map(x=>[x.p[0],rules.mode==='pilot'?null:x.u[0],x.pilotOverride,x.unitOverride]),rules:{...rules,swaps:undefined}}));
+ const random = randomFor(JSON.stringify({entries:orderedEntries.map(x=>[pilotStats.get(x.p)?.id??x.p[0],rules.mode==='pilot'?null:unitStats.get(x.u)?.id??x.u[0],x.pilotOverride,x.unitOverride]),rules}));
  for(let round=0;round<trials;round++){
    const order = standings.map(entry=>{
      let roll = 0;
@@ -744,6 +757,8 @@ function battleRecap(results,rules) {
    'getting more from familiar mobile suit controls',
    null,
    null,
+   'using ingrained reactions in a signature machine',
+   'getting more out of the signature machine’s equipment',
    'holding to a tempo that fits the engagement',
    'keeping composure as old loyalties and rivalries come into play',
    'handling the other pilot’s challenge on the radio',
@@ -784,8 +799,22 @@ function battleRecap(results,rules) {
    const transition = i===0?'The opening exchanges are barely over when ':i===eliminated.length-1?'As the field closes around the two finalists, ':'As the fight moves on, ';
    return transition+inSuit(entry)+' falls out of contention.'+(reason?' Nearby, '+who(rival)+' is still in the fight, '+reason+'.':'');
  });
+ const tactics = (entry,opponent)=>{
+   if(rules.mode==='pilot') return who(entry)+' watches how '+who(opponent)+' handles the same controls before committing.';
+   const [melee,ranged,mobility,armor] = entry.unitNumbers;
+   const [,,opponentMobility] = opponent.unitNumbers;
+   const move = entry.aptitude===1 ? 'struggles to keep the '+entry.u[0]+' in position as the terrain limits its movement'
+     : rules.range==='far' && ranged>=melee ? 'holds the '+entry.u[0]+' at range and looks for a clear line'
+     : rules.range==='close' && melee>=ranged ? 'brings the '+entry.u[0]+' in close before the gap opens again'
+     : mobility>=opponentMobility ? 'uses the '+entry.u[0]+' to change the angle of approach'
+     : armor>=mobility ? 'keeps the '+entry.u[0]+' in the exchange and waits for an opening'
+     : 'backs the '+entry.u[0]+' away to reset the distance';
+   const detail = entry.native && entry.aptitude!==1 ? ' The familiar controls let '+who(entry)+' act without a pause.' : '';
+   return who(entry)+' '+move+'.'+detail;
+ };
  const final = (eliminated.length?'That leaves ':'Across the gap, ')+inSuit(winner)+(eliminated.length?' and ':' picks out ')+inSuit(finalist)+'. '+
    [winner,finalist].filter(entry=>entry.style).map(entry=>who(entry)+' '+temperament[entry.style]+'. ').join('')+
+   tactics(finalist,winner)+' '+tactics(winner,finalist)+' '+
    (reply?who(finalist)+' keeps the pressure on by '+reply+'. ':'')+
    (advance?who(winner)+' answers by '+advance+'. ':who(winner)+' finds an opening late in the exchange. ')+
    who(finalist)+(margin<5?' gives ground after a close exchange and finally withdraws.':' can no longer stay in the fight and breaks away. ');
@@ -840,7 +869,12 @@ async function playBattle(entries,rules) {
  await Promise.all(entries.map(async entry=>{
    const [profile,suit] = await Promise.all([wikiProfile(entry.page),entry.native || rules.mode==='pilot'?null:wikiProfile(entry.unitPage)]);
    entry.profile = profile;
-   if(suit?.connections.has(entry.page)) entry.native = true;
+   const operators = new Set([...(suit?.knownPilots||[])].map(nameKey));
+   if(operators.has(nameKey(entry.page))) {
+     entry.documented = true;
+     // Treat an exclusive operator as a signature pairing when the Wiki identifies one.
+     if (operators.size===1) entry.native = true;
+   }
  }));
  if(version!==activeRun) return;
  const run = simulationSteps(entries,rules);
@@ -947,7 +981,6 @@ if (typeof document !== 'undefined') {
  $('random').addEventListener('click',()=>{
    const picks = randomRoster(cards.length);
    const wasPilotOnly = $('mode').value === 'pilot';
-   $('swaps').checked = true;
    if (wasPilotOnly) $('mode').value = 'machine';
    cards = [];
    $('slots').replaceChildren();
@@ -956,13 +989,12 @@ if (typeof document !== 'undefined') {
    invalidate();
    $('random-status').textContent = wasPilotOnly
      ? 'Random pilots and mobile suits selected. Standard equipment mode is active so the selected units affect the result.'
-     : 'Random pilots and mobile suits selected. Hypothetical unit swaps are enabled.';
+     : 'Random pilots and mobile suits selected.';
    $('setup').requestSubmit();
  });
  $('setup').addEventListener('change',event=>{
    $('random-status').textContent = '';
    if(event.target.id==='preset') return;
-   if(event.target.id==='swaps') cards.forEach(c=>refreshUnits(c,+c.unit.value));
    if(event.target.id==='mode') cards.forEach(showCard);
    invalidate();
  });
